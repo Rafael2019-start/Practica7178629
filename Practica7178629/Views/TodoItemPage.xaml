@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica7178629.Views.TodoItemPage"
+             Title="{Binding Name}"
+             xmlns:models="clr-namespace:Practica7178629.Models"
+             x:DataType="models:TodoItem">
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             VerticalOptions="StartAndExpand">
+            <Label Text="Name"></Label>
+            <Entry Text="{Binding Name}"></Entry>
+            <Label Text="Notes"></Label>
+            <Entry Text="{Binding Notes}"></Entry>
+            <Label Text="Done"></Label>
+            <Entry Text="{Binding Done}"></Entry>
+            <Button Text="Save"
+                    x:Name="OnSave"
+                    Clicked="OnSave_Clicked"></Button>
+            <Button Text="Delete"
+                    x:Name="OnDelete"
+                    Clicked="OnDelete_Clicked"></Button>
+            <Button Text="Cancel"
+                    x:Name="OnCancel"
+                    Clicked="OnCancel_Clicked"></Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

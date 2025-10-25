@@ -1,0 +1,32 @@
+﻿using Microsoft.Extensions.Logging;
+using Practica7178629.Views;
+using Practica7178629.Data;
+using Practica7178629;
+
+namespace Practica3035699
+{
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .ConfigureFonts(fonts =>
+                {
+                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                });
+
+#if DEBUG
+            builder.Logging.AddDebug();
+#endif
+            builder.Services.AddSingleton<TodoItemDatabase>();
+            builder.Services.AddSingleton<AppShell>();
+            builder.Services.AddSingleton<TodoListPage>();
+            builder.Services.AddTransient<TodoItemPage>();
+
+            return builder.Build();
+        }
+    }
+}
